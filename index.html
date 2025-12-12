@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - Rahmat Ifandi</title>
+    
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Style kustom inline -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-6 min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Container utama -->
+    <div class="max-w-4xl mx-auto w-full">
+        
+        <!-- HEADER dengan logo -->
+        <header class="pb-6 mb-6 border-b border-gray-200">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="bg-indigo-600 text-white p-3 rounded-full">
+                    <i class="fas fa-tasks text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Todo List - Ifan</h1>
+                    <p class="text-gray-600 mt-1 flex items-center gap-2">
+                        <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                        Yang penting, prioritaskan !!
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- FORM INPUT -->
+        <section class="bg-white p-5 rounded-xl shadow-lg mb-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-plus-circle text-indigo-600"></i>
+                Tambah Tugas Baru
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- Input tugas -->
+                <div>
+                    <label class="block text-gray-700 mb-2 font-medium">
+                        <i class="fas fa-pencil-alt mr-2 text-indigo-600"></i>
+                        Deskripsi Tugas
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="todo-input" 
+                            placeholder="Tulis tugasmu disini..." 
+                            class="w-full border border-gray-300 rounded-lg p-3 pl-10 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        >
+                        <i class="fas fa-pencil-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Prioritas dan tanggal -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Prioritas -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">
+                            <i class="fas fa-flag mr-2 text-indigo-600"></i>
+                            Prioritas
+                        </label>
+                        <select 
+                            id="todo-priority" 
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        >
+                            <option value="high">
+                                🔴 Prioritas Tinggi
+                            </option>
+                            <option value="medium" selected>
+                                🟡 Prioritas Sedang
+                            </option>
+                            <option value="low">
+                                🟢 Prioritas Rendah
+                            </option>
+                        </select>
+                    </div>
+                    
+                    <!-- Tanggal -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">
+                            <i class="far fa-calendar-alt mr-2 text-indigo-600"></i>
+                            Tenggat Waktu
+                        </label>
+                        <input 
+                            type="date" 
+                            id="todo-date" 
+                            class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <!-- Tombol Tambah -->
+                <button 
+                    type="button" 
+                    onclick="addTodo()" 
+                    class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg btn-hover flex items-center justify-center gap-2 mt-4"
+                >
+                    <i class="fas fa-plus"></i>
+                    Tambah Tugas
+                </button>
+            </div>
+        </section>
+
+        <!-- ACTION BAR -->
+        <section class="bg-white p-5 rounded-xl shadow-lg mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+                <!-- Tombol Hapus Semua -->
+                <button 
+                    onclick="confirmReset()" 
+                    class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-2 px-5 rounded-lg btn-hover flex items-center gap-2"
+                    id="delete-all-btn"
+                >
+                    <i class="fas fa-trash-alt"></i>
+                    Hapus Semua Tugas
+                </button>
+                
+                <!-- Filter -->
+                <div class="flex items-center gap-4">
+                    <label class="text-gray-700 font-medium">
+                        <i class="fas fa-filter mr-2 text-indigo-600"></i>
+                        Filter:
+                    </label>
+                    <select 
+                        id="todo-filter" 
+                        onchange="filterTodos()" 
+                        class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                        <option value="all">📋 Semua Tugas</option>
+                        <option value="pending">⏳ Belum Selesai</option>
+                        <option value="done">✅ Selesai</option>
+                        <option value="high">🔴 Prioritas Tinggi</option>
+                        <option value="medium">🟡 Prioritas Sedang</option>
+                        <option value="low">🟢 Prioritas Rendah</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTIK -->
+        <section class="bg-white p-5 rounded-xl shadow-lg mb-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-chart-bar text-indigo-600"></i>
+                Statistik Tugas
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-indigo-700" id="total-tasks">0</p>
+                    <p class="text-gray-600 text-sm">Total Tugas</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-green-600" id="done-tasks">0</p>
+                    <p class="text-gray-600 text-sm">Selesai</p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-50 to-amber-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-yellow-600" id="pending-tasks">0</p>
+                    <p class="text-gray-600 text-sm">Belum Selesai</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-50 to-pink-50 p-4 rounded-lg text-center">
+                    <p class="text-2xl font-bold text-red-600" id="high-tasks">0</p>
+                    <p class="text-gray-600 text-sm">Prioritas Tinggi</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TODO LIST -->
+        <section class="bg-white p-5 rounded-xl shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-list-check text-indigo-600"></i>
+                    Daftar Tugas
+                </h2>
+                <span class="text-sm text-gray-500" id="task-count">0 tugas</span>
+            </div>
+            
+            <!-- Daftar tugas -->
+            <ul id="todo-list" class="space-y-3">
+                <!-- Default state - akan diisi oleh JavaScript -->
+                <li class="text-center py-12 px-4 border-2 border-dashed border-gray-300 rounded-xl bg-gradient-to-br from-gray-50 to-white">
+                    <i class="fas fa-clipboard-list text-4xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-600 text-lg font-medium mb-2">Belum ada tugas</p>
+                    <p class="text-gray-400 text-sm">Tambahkan tugas pertama Anda di atas!</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-8 pt-6 border-t border-gray-200 text-center">
+            <p class="text-gray-600 mb-2">
+                &copy; 2025 <span class="font-semibold text-indigo-600">Rahmat Ifandi</span>. Hak cipta dilindungi.
+            </p>
+            <div class="flex justify-center gap-4 mt-3">
+                <a href="#" class="text-gray-500 hover:text-indigo-600 transition-colors">
+                    <i class="fab fa-github text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-indigo-600 transition-colors">
+                    <i class="fab fa-linkedin text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-indigo-600 transition-colors">
+                    <i class="fas fa-globe text-lg"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notifikasi Container -->
+    <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

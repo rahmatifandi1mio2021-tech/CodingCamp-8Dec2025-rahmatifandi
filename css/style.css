@@ -1,0 +1,317 @@
+/* Reset dan base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* Animasi untuk tugas */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(-10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(-20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+@keyframes slideOut {
+    from { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+    to { 
+        opacity: 0; 
+        transform: translateX(20px); 
+    }
+}
+
+@keyframes fadeOut {
+    from { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+    to { 
+        opacity: 0; 
+        transform: translateY(-10px); 
+    }
+}
+
+@keyframes checkmark {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes highlight {
+    0% { background-color: rgba(34, 197, 94, 0.2); }
+    100% { background-color: transparent; }
+}
+
+.task-item {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.task-item-remove {
+    animation: slideOut 0.3s ease-out;
+}
+
+.task-item-add {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Efek hover untuk tombol */
+.btn-hover:hover {
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling untuk prioritas */
+.priority-high { 
+    border-left: 4px solid #ef4444;
+    background: linear-gradient(to right, rgba(239, 68, 68, 0.05), transparent);
+}
+
+.priority-medium { 
+    border-left: 4px solid #f59e0b;
+    background: linear-gradient(to right, rgba(245, 158, 11, 0.05), transparent);
+}
+
+.priority-low { 
+    border-left: 4px solid #10b981;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.05), transparent);
+}
+
+/* Styling untuk tugas selesai */
+.task-done {
+    opacity: 0.85;
+    background-color: #f9fafb;
+    position: relative;
+}
+
+/* DIUBAH: Hapus text-decoration line-through */
+.task-done .task-text {
+    /* text-decoration: line-through; DIHAPUS */
+    color: #9ca3af; /* Tetap warna abu-abu untuk menunjukkan selesai */
+    font-weight: 400;
+}
+
+.task-done .progress-bar {
+    background: linear-gradient(to right, #10b981, #34d399) !important;
+}
+
+.highlight-completed {
+    animation: highlight 1s ease-out;
+}
+
+.animate-check {
+    animation: checkmark 0.5s ease-out;
+}
+
+/* Deadline countdown styling */
+.deadline-soon {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.deadline-today {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.deadline-future {
+    color: #10b981;
+}
+
+.deadline-overdue {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* Progress bar styling */
+.progress-container {
+    margin-top: 10px;
+}
+
+.progress-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #f59e0b, #fbbf24);
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-bar-done {
+    background: linear-gradient(to right, #10b981, #34d399);
+}
+
+/* Status badge styling */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-done {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+/* Tombol Selesai styling */
+.complete-btn {
+    background: linear-gradient(to right, #10b981, #34d399);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.complete-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+    background: linear-gradient(to right, #34d399, #10b981);
+}
+
+.complete-btn:active {
+    transform: translateY(0);
+}
+
+.complete-btn.completed {
+    background: linear-gradient(to right, #6b7280, #9ca3af);
+}
+
+.complete-btn.completed:hover {
+    background: linear-gradient(to right, #9ca3af, #6b7280);
+    box-shadow: 0 4px 6px rgba(107, 114, 128, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Transisi smooth untuk semua elemen */
+* {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .priority-high,
+    .priority-medium,
+    .priority-low {
+        border-left-width: 3px;
+    }
+    
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+    }
+    
+    .complete-btn {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Checkbox styling */
+.custom-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.custom-checkbox:hover {
+    border-color: #9ca3af;
+    transform: scale(1.05);
+}
+
+.custom-checkbox.checked {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+.custom-checkbox.checked i {
+    color: white;
+    font-size: 12px;
+}
+
+/* Empty state styling */
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Focus styles untuk aksesibilitas */
+*:focus {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: #111827;
+}
